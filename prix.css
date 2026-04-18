@@ -1,0 +1,420 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8f8f8;
+    color: #1a1a1a;
+    display: flex;
+    justify-content: center;
+    padding: 50px 20px;
+}
+.nav-container {
+    display: flex;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 10px 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+}
+
+.logo {
+    height: 105px; /* Adjust height as needed to make it look good */
+    width: 240px;
+    margin-right: 20px;
+}
+
+.nav-primary {
+    display: flex;
+    align-items: center;
+}
+
+.nav-secondary {
+    display: flex;
+    align-items: center;
+    margin-left: auto; /* This is the key: it pushes this div to the right */
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.dropdown-btn {
+    background: none;
+    color: #10309c;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    padding: 10px;
+}
+
+.dropdown-btn:hover {
+    color: #0050ff;
+}
+
+.dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 5px); /* Position the dropdown just below the button */
+    left: 0;
+    background: white;
+    padding: 10px;
+    list-style: none;
+    border-radius: 5px;
+    min-width: 150px;
+    font-size: 1rem;
+    font-weight: 100;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    z-index: 1001;
+}
+
+.dropdown li {
+    padding: 8px;
+    color: #001453;
+    white-space: nowrap;
+}
+
+.dropdown li:hover {
+    background-color: #f0f0f0;
+}
+
+.show {
+    display: block;
+}
+
+.rotate {
+    transform: rotate(180deg);
+}
+
+.bnt {
+    background-color: #0050ff;
+    color: #fff;
+   
+    font-size: 20px;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 250px;
+    height: 70px;
+}
+
+.bnt:hover {
+    background-color: #003ecb;
+}
+
+.pricing-container {
+    width: 100%;
+    max-width: 1200px;
+    text-align: center;
+}
+
+.pricing-tabs {
+    display: flex;
+    justify-content: center;
+    border: 1px solid #e0e0e0;
+    border-radius: 50px;
+    background-color: #fff;
+    width: fit-content;
+    margin: 0 auto 50px;
+    padding: 5px;
+}
+
+.tab {
+    background-color: transparent;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #555;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.tab.active {
+    background-color: #0050ff;
+    color: #fff;
+}
+
+.pricing-cards {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.pricing-card {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    width: 250px;
+    text-align: center;
+    position: relative;
+    border: 1px solid #e0e0e0;
+}
+
+.pricing-card.bestseller {
+    background-color: #f7f3ff;
+    border-color: #b18fff;
+}
+
+.bestseller-badge {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #6a00ff;
+    color: #fff;
+    padding: 5px 15px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.plan-header h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #101c4f;
+}
+
+.price {
+    font-weight: 700;
+    margin: 10px 0;
+}
+
+.price .currency {
+    font-size: 20px;
+    vertical-align: top;
+    position: relative;
+    top: 5px;
+    margin-right: -5px;
+}
+
+.price .amount {
+    font-size: 48px;
+    font-weight: 600;
+}
+
+.price .period {
+    display: block;
+    font-size: 14px;
+    font-weight: 400;
+    color: #777;
+    margin-top: -5px;
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 16px;
+    margin-top: 20px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.unlimited .cta-button,
+.start .cta-button,
+.free .cta-button {
+    background-color: transparent;
+    color: #10309c;
+    border: 2px solid #10309c;
+}
+
+.unlimited .cta-button:hover,
+.start .cta-button:hover,
+.free .cta-button:hover {
+    background-color: #e6f0ff;
+}
+
+.grow .cta-button {
+    background-color: #6a00ff;
+    color: #fff;
+    border: 2px solid #6a00ff;
+}
+
+.grow .cta-button:hover {
+    background-color: #5600d1;
+}
+
+.features {
+    margin-top: 30px;
+    text-align: left;
+}
+
+.features h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #101c4f;
+    margin-bottom: 10px;
+}
+
+.features ul {
+    list-style: none;
+    padding: 0;
+}
+
+.features li {
+    font-size: 14px;
+    font-weight: 400;
+    color: #555;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Responsive design */
+@media (max-width: 900px) {
+    .pricing-cards {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+/*
+========================================
+  Features Comparison Table Section
+========================================
+*/
+
+.features-comparison-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 50px 20px;
+}
+
+.features-header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 20px;
+}
+
+.included-plans {
+    display: flex;
+    
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.compare-link {
+    text-decoration: none;
+    color: #10309c;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.compare-link i {
+    font-size: 18px;
+}
+
+.features-body-section {
+    padding-top: 20px;
+    width: 900px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 40px;
+}
+
+.features-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    display: grid;
+    grid-template: (3,2fr);
+    gap: 40px;
+}
+
+.features-table th, .features-table td {
+    padding: 20px 10px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.features-table thead th {
+    font-weight: 600;
+    font-size: 16px;
+    color: #1a1a1a;
+    text-transform: uppercase;
+}
+
+.features-table tbody td {
+    font-size: 14px;
+    color: #555;
+}
+
+.plan-column {
+    
+    display: grid;
+    grid-template: (3,2fr);
+    gap: 20px;
+    
+    width: 900px;
+}
+
+.plan-name {
+    font-size: 18px;
+    font-weight: 600;
+    float: left;
+}
+
+.plan-price {
+    font-size: 14px;
+    color: #555;
+    margin-top: 0;
+    float: right;
+}
+
+.feature-title {
+    text-align: left;
+    font-weight: 600;
+    color: #101c4f;
+    text-transform: uppercase;
+}
+
+.icon-cell i.bx-check {
+    color: #008000;
+    font-size: 20px;
+}
+
+.icon-cell i.bx-x {
+    color: #cc0000;
+    font-size: 20px;
+}
